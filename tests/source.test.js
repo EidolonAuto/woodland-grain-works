@@ -153,6 +153,11 @@ test("project note builder is useful without implying network submission", async
   assert.match(html, /Nothing is sent or stored by this page/);
   assert.match(html, /data-note-fields\s+disabled/);
   assert.match(html, /data-note-action="download"/);
+  assert.match(html, /data-note-action="copy"/);
+  assert.match(html, /href="mailto:hello@woodlandgrain\.com"/);
+  assert.match(html, /Open email draft/);
+  assert.match(script, /encodeURIComponent\(note\.replace/);
+  assert.match(script, /window\.location\.href = draft/);
   assert.doesNotMatch(html, /\s(?:form)?action\s*=/);
   assert.match(script, /\[data-note-fields\].{0,10}disabled = false/);
   assert.match(script, /navigator\.clipboard/);

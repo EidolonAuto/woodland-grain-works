@@ -34,7 +34,7 @@ All public paths are relative, so the site works from a project subpath. Product
 
 ## Deferred launch work
 
-The contact page builds a project note locally and copies it to the visitor's clipboard. It does not submit or store data. Connect a secure form or serverless endpoint, add abuse protection and privacy handling, then add an actual send action. Real business email, phone, address, hours, and service-area details are pending; the site does not invent them.
+The contact page lists the business email and builds a project note locally. Visitors can open a prefilled email draft, copy the note, or download it. The site does not send or store the note. A hosted submission form would require a secure endpoint, abuse protection, and privacy handling.
 
 Project artwork is explicitly labeled as concept studies. Replace or supplement it with licensed, optimized AVIF/WebP photography as genuine project documentation becomes available. See [docs/DESIGN.md](docs/DESIGN.md) for art direction.
 

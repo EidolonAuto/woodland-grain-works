@@ -44,7 +44,7 @@ Homepage environments opt into one reusable contract instead of owning separate 
 
 ## Content boundaries
 
-Durable page copy lives in HTML. Repeating project entries live in JavaScript data. The contact utility only assembles and copies a plain-text note; it performs no network request or persistence. Actual submission remains deferred until a secure endpoint, privacy handling, abuse controls, and verified business details exist.
+Durable page copy lives in HTML. Repeating project entries live in JavaScript data. The contact utility assembles a plain-text note for a prefilled email draft, clipboard, or download. It makes no network request and stores nothing. The visitor sends from their own email app. A hosted submission would require a secure endpoint, privacy handling, and abuse controls.
 
 ## Future integration points
 

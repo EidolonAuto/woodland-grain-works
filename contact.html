@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#110e12" />
     <meta
       name="description"
-      content="Find out what to include in an engraving, woodworking, design, vehicle audio, or smart-home inquiry. Build a project note you can copy."
+      content="Find out what to include in an engraving, woodworking, design, vehicle audio, or smart-home inquiry. Build a project note and open it in your email app."
     />
     <meta
       property="og:title"
@@ -14,7 +14,7 @@
     />
     <meta
       property="og:description"
-      content="Start with the job, the size or equipment involved, and any deadline. Copy a project note without submitting anything online."
+      content="Start with the job, the size or equipment involved, and any deadline. Email Woodland Grain Works to start a project."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -39,11 +39,11 @@
     <link rel="stylesheet" href="css/base.css?v=20260818-width1" />
     <link rel="stylesheet" href="css/components.css?v=20261203-polish1" />
     <link rel="stylesheet" href="css/animations.css?v=20260813-spatial3" />
-    <link rel="stylesheet" href="css/pages/internal.css?v=20261203-polish1" />
+    <link rel="stylesheet" href="css/pages/internal.css?v=20261203-email1" />
     <script>
       document.documentElement.classList.replace("no-js", "js");
     </script>
-    <script type="module" src="js/main.js?v=20261203-polish1"></script>
+    <script type="module" src="js/main.js?v=20261203-email1"></script>
     <title>Start a Project | Woodland Grain Works</title>
   </head>
   <body class="interior-page">
@@ -119,9 +119,14 @@
             <p class="eyebrow"><span></span>Project note builder</p>
             <h2>What to include</h2>
             <p>
-              Use this to put the details in one place, then copy the note or
-              download it as a text file. The website doesn’t take submissions
-              yet. Keep any photos or drawings handy to send separately.
+              Email me at
+              <a
+                class="inquiry-email"
+                href="mailto:hello@woodlandgrain.com"
+                data-inquiry-email
+                >hello@woodlandgrain.com</a
+              >, or use the builder to open a draft in your email app. Add any
+              photos or drawings to the email before you send it.
             </p>
             <ol class="contact-routes">
               <li>
@@ -156,7 +161,7 @@
               </p>
             </details>
             <noscript>
-              <p>Copy these prompts by hand if JavaScript is turned off.</p>
+              <p>You can still email me directly using the address above.</p>
             </noscript>
           </div>
           <form
@@ -241,6 +246,13 @@
                 </p>
                 <div class="form-actions">
                   <button class="button button--primary" type="submit">
+                    Open email draft
+                  </button>
+                  <button
+                    class="button button--quiet"
+                    type="submit"
+                    data-note-action="copy"
+                  >
                     Copy project note
                   </button>
                   <button
@@ -280,7 +292,7 @@
       </div>
       <div class="shell footer__bottom">
         <p>© <span data-current-year></span> Woodland Grain Industries LLC</p>
-        <p>Project notes stay on your device.</p>
+        <p>You decide when to send your note.</p>
       </div>
     </footer>
   </body>

@@ -60,7 +60,8 @@ function downloadNote(note) {
 
 export function initProjectNote() {
   const form = document.querySelector("[data-project-note]");
-  if (!form) return;
+  const email = document.querySelector("[data-inquiry-email]");
+  if (!form || !email) return;
 
   const status = form.querySelector("[data-note-status]");
   const preview = form.querySelector("[data-note-preview]");
@@ -69,6 +70,15 @@ export function initProjectNote() {
     status.dataset.state = "idle";
     preview.hidden = true;
     preview.value = "";
+  };
+
+  const showPreview = (note, message) => {
+    status.textContent = message;
+    status.dataset.state = "error";
+    preview.value = note;
+    preview.hidden = false;
+    preview.focus();
+    preview.select();
   };
 
   form.addEventListener("submit", async (event) => {
@@ -86,26 +96,45 @@ export function initProjectNote() {
       return;
     }
 
-    const wantsFile = event.submitter?.dataset.noteAction === "download";
+    const action = event.submitter?.dataset.noteAction;
     try {
-      if (wantsFile) {
+      if (action === "download") {
         downloadNote(note);
         status.textContent = "Text file ready. Check your browser’s downloads.";
         status.dataset.state = "success";
         return;
       }
-      await copyNote(note);
+      if (action === "copy") {
+        await copyNote(note);
+        status.textContent =
+          "Copied. Paste this note wherever you want to keep or send it.";
+        status.dataset.state = "success";
+        return;
+      }
+
+      const subject = encodeURIComponent(
+        "Woodland Grain Works project inquiry",
+      );
+      const body = encodeURIComponent(note.replace(/\r?\n/g, "\r\n"));
+      const draft = `${email.href}?subject=${subject}&body=${body}`;
+      // Long mailto links can be truncated by browsers or mail apps.
+      if (draft.length > 2000) {
+        showPreview(
+          note,
+          "This note is too long to prefill reliably. Copy it and email it using the address on this page.",
+        );
+        return;
+      }
+
       status.textContent =
-        "Copied. Paste this note wherever you want to keep or send it.";
-      status.dataset.state = "success";
+        "Send the draft from your email app. If it doesn’t open, copy the note and email it yourself.";
+      status.dataset.state = "draft";
+      window.location.href = draft;
     } catch {
-      status.textContent =
-        "Automatic copy or download was blocked. Copy the note from the preview.";
-      status.dataset.state = "error";
-      preview.value = note;
-      preview.hidden = false;
-      preview.focus();
-      preview.select();
+      showPreview(
+        note,
+        "That action was blocked. Copy the note from the preview and email it yourself.",
+      );
     }
   });
 

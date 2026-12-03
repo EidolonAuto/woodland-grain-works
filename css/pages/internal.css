@@ -678,6 +678,13 @@
   color: #bdb3bc;
 }
 
+.inquiry-email {
+  color: var(--color-gold-300);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
 .contact-routes {
   margin-top: var(--space-6);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
