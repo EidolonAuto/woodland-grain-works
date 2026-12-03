@@ -129,7 +129,7 @@ test("brand and focus tokens remain centralized", async () => {
 test("portfolio studies are honest, linked, and keyboard accessible", async () => {
   const html = await read("portfolio.html");
   const script = await read("js/portfolio.js");
-  assert.match(html, /They are not customer projects/);
+  assert.match(html, /They are not customer\s+projects/);
   assert.match(script, /<a class="project-card__link"/);
   assert.match(script, /href="portfolio\.html#\$\{project\.slug\}"/);
   assert.match(script, /"engraved-plate"/);
@@ -142,7 +142,9 @@ test("project note builder is useful without implying network submission", async
   const script = await read("js/project-note.js");
   assert.match(html, /data-project-note/);
   assert.match(html, /Nothing is sent or stored by this page/);
+  assert.match(html, /data-note-fields\s+disabled/);
   assert.doesNotMatch(html, /action=/);
+  assert.match(script, /\[data-note-fields\].{0,10}disabled = false/);
   assert.match(script, /navigator\.clipboard/);
   assert.doesNotMatch(script, /fetch\(|XMLHttpRequest/);
 });

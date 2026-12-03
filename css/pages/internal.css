@@ -314,6 +314,38 @@
   color: #665d63;
 }
 
+.capability .capability__brief {
+  margin-top: var(--space-4);
+}
+
+.workshop-faq {
+  max-width: var(--content);
+}
+
+.workshop-faq h2 {
+  margin-block: var(--space-4) var(--space-6);
+}
+
+.workshop-faq details {
+  border-top: 1px solid var(--color-paper-200);
+}
+
+.workshop-faq details:last-child {
+  border-bottom: 1px solid var(--color-paper-200);
+}
+
+.workshop-faq summary {
+  padding: var(--space-4) var(--space-2);
+  color: var(--color-purple-700);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.workshop-faq details p {
+  padding: 0 var(--space-2) var(--space-4);
+  color: #665d63;
+}
+
 .capability ul,
 .project-study ul,
 .principle-list {
@@ -670,6 +702,18 @@
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     rgba(255, 255, 255, 0.025);
   background-size: 3rem 3rem;
+}
+
+.inquiry-form fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.inquiry-form legend {
+  margin-bottom: var(--space-5);
+  color: var(--color-gold-300);
+  font-weight: 700;
 }
 
 .form-row {

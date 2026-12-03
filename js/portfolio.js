@@ -4,10 +4,10 @@ export const projects = [
     title: "The Woodland Mark",
     category: "Identity development",
     description:
-      "The original maker seal stays in view while the system around it gets simpler and easier to use.",
+      "The ring, the purple, and the brass color are what make the original Woodland Grain seal recognizable.",
     detail:
-      "This is supplied Woodland Grain artwork, not a customer project. It is the source for the purple night, gold linework, and woodland details used throughout the site.",
-    signals: ["Original mark", "Brand reference", "Source asset"],
+      "The full seal still has a home on the About page. The header uses a smaller ring mark instead, so it has fewer details to lose on a phone. You’ll see the same purple and gold in both.",
+    signals: ["Maker’s seal", "Small-screen mark", "Purple and gold"],
     image: "assets/branding/legacy/maker-seal.png",
     alt: "Existing circular Woodland Grain maker seal in purple, gold, and dark wood tones",
   },
@@ -16,10 +16,14 @@ export const projects = [
     title: "Mountain Line Study",
     category: "Artwork study",
     description:
-      "One piece of the larger landscape, separated so it can work on its own.",
+      "I wanted to use the mountain somewhere else without taking the whole background along.",
     detail:
-      "I pulled this transparent mountain from the supplied artwork for use in motion and interface layers. The original component sheet stays in the project as a source file, not public page content.",
-    signals: ["Transparent asset", "Original artwork", "Motion layer"],
+      "Separating the mountain gives me a piece I can place over the forest or move on its own. The important part is the outline: if it gets muddy along the edges, the mountain stops reading as part of the same scene.",
+    signals: [
+      "Mountain silhouette",
+      "Transparent background",
+      "Separate layer",
+    ],
     image: "assets/generated/hd/mountain.png",
     alt: "Isolated purple and gold mountain illustration on a transparent background",
   },
@@ -28,10 +32,14 @@ export const projects = [
     title: "Layered Landscape",
     category: "Web art direction",
     description:
-      "The supplied landscape rebuilt in layers so it can move with the site.",
+      "The woods, mountain, and moon can move separately instead of sliding around like one flat picture.",
     detail:
-      "The moon, mountain, forest, and path move at different depths. This is a study for the website, not a fabricated product or a completed customer installation.",
-    signals: ["Layered depth", "Responsive layout", "Supplied artwork"],
+      "A nearby branch should appear to move faster than a distant peak. That’s the idea behind the scroll effect. If you prefer reduced motion, the scene still works as a still image.",
+    signals: [
+      "Foreground and distance",
+      "Scroll motion",
+      "Still-image fallback",
+    ],
     image: "assets/backgrounds/woodland-night-road-source.jpg",
     alt: "Purple and gold woodland night landscape used as the website art-direction foundation",
   },

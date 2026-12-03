@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#110e12" />
     <meta
       name="description"
-      content="Put together a clear project note for custom engraving, fabrication, design, automotive, smart-home, or unusual technical work."
+      content="Find out what to include in an engraving, woodworking, design, vehicle audio, or smart-home inquiry. Build a project note you can copy."
     />
     <meta
       property="og:title"
@@ -14,7 +14,7 @@
     />
     <meta
       property="og:description"
-      content="Tell me what you want to make, where it has to fit, and what is still unclear."
+      content="Start with the job, the size or equipment involved, and any deadline. Copy a project note without submitting anything online."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -39,11 +39,11 @@
     <link rel="stylesheet" href="css/base.css?v=20260818-width1" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/animations.css?v=20260813-spatial3" />
-    <link rel="stylesheet" href="css/pages/internal.css?v=20260813-spatial3" />
+    <link rel="stylesheet" href="css/pages/internal.css?v=20261203-copy1" />
     <script>
       document.documentElement.classList.replace("no-js", "js");
     </script>
-    <script type="module" src="js/main.js?v=20260818-voice1"></script>
+    <script type="module" src="js/main.js?v=20261203-copy1"></script>
     <title>Start a Project | Woodland Grain Works</title>
   </head>
   <body class="interior-page">
@@ -89,10 +89,11 @@
         <div class="shell interior-hero__layout">
           <div>
             <p class="eyebrow"><span></span>Start with what you know</p>
-            <h1 id="page-title">You don’t need it all figured out.</h1>
+            <h1 id="page-title">Tell me what you’re trying to do.</h1>
             <p class="interior-hero__lede">
-              Tell me what you want it to do, where it has to fit, and what part
-              is still unclear. That is enough to start.
+              A rough sketch, a few measurements, or a description of what isn’t
+              working is enough to get started. Leave the parts you don’t know
+              blank.
             </p>
           </div>
           <div
@@ -115,127 +116,137 @@
       <section class="contact-console interior-section">
         <div class="shell contact-console__layout">
           <div class="contact-console__intro reveal">
-            <p class="eyebrow">
-              <span></span>Put the rough version in one place
-            </p>
-            <h2>A few useful details go a long way.</h2>
+            <p class="eyebrow"><span></span>Project note builder</p>
+            <h2>What to include</h2>
             <p>
-              This page turns your answers into a plain-text project note. It
-              does not send or save anything. Copy the result so it is ready
-              when a confirmed contact method is published.
+              Use this to put the details in one place. It makes a note you can
+              copy; this site doesn’t take submissions yet. Keep any photos or
+              drawings handy so they can go with the note later.
             </p>
             <ol class="contact-routes">
               <li>
                 <span>01</span>
-                <p>What do you want the finished thing to do?</p>
+                <p>
+                  Describe what you want made or fixed, and how you’ll use it.
+                </p>
               </li>
               <li>
                 <span>02</span>
                 <p>
-                  What material, space, vehicle, or system does it have to work
-                  with?
+                  For a build, include dimensions or a photo with a ruler in it.
+                  For electronics, list the model numbers you can find. No
+                  passwords or pairing codes.
                 </p>
               </li>
               <li>
                 <span>03</span>
                 <p>
-                  What size, quantity, timing, or hard limits do you already
-                  know?
+                  Include the quantity, any hard deadline, and a budget range if
+                  you have one. Separate the must-haves from the nice-to-haves.
                 </p>
               </li>
             </ol>
+            <noscript>
+              <p>Copy these prompts by hand if JavaScript is turned off.</p>
+            </noscript>
           </div>
           <form
             class="inquiry-form reveal"
             data-project-note
             aria-describedby="form-status"
           >
-            <div class="form-row">
-              <label
-                >Name<input
-                  type="text"
-                  name="name"
-                  autocomplete="name" /></label
-              ><label
-                >Email<input type="email" name="email" autocomplete="email"
-              /></label>
-            </div>
-            <label
-              >Project direction<select name="category" required>
-                <option value="">Choose a direction</option>
-                <option>Engraving</option>
-                <option>Woodworking / fabrication</option>
-                <option>Automotive audio / electrical</option>
-                <option>Smart-home integration</option>
-                <option>Graphic / design</option>
-                <option>Something else</option>
-              </select></label
-            ><label
-              >What are you trying to make or solve?<textarea
-                name="details"
-                rows="5"
-                required
-                placeholder="The rough version is fine."
-              ></textarea>
-            </label>
-            <div class="form-row">
-              <label
-                >Size / quantity<input
-                  name="scale"
-                  type="text"
-                  placeholder="If known"
-              /></label>
-              <label
-                >Material thoughts<input
-                  name="material"
-                  type="text"
-                  placeholder="Or: open to suggestions"
-              /></label>
-            </div>
-            <div class="form-row">
-              <label
-                >Timing<input
-                  name="timing"
-                  type="text"
-                  placeholder="Flexible is a valid answer"
-              /></label>
-              <label
-                >Budget notes<input
-                  name="budget"
-                  type="text"
-                  placeholder="Optional"
-              /></label>
-            </div>
-            <textarea
-              class="note-preview"
-              data-note-preview
-              hidden
-              readonly
-              aria-label="Project note preview"
-            ></textarea>
-            <div class="form-footer">
-              <p
-                id="form-status"
-                data-note-status
-                data-state="idle"
-                aria-live="polite"
-              >
-                Nothing is sent or stored by this page.
-              </p>
-              <div class="form-actions">
-                <button class="button button--primary" type="submit">
-                  Copy project note
-                </button>
-                <button class="button button--quiet" type="reset">Clear</button>
+            <fieldset data-note-fields disabled>
+              <legend>Project details</legend>
+              <div class="form-row">
+                <label
+                  >Name<input
+                    type="text"
+                    name="name"
+                    autocomplete="name" /></label
+                ><label
+                  >Email<input type="email" name="email" autocomplete="email"
+                /></label>
               </div>
-            </div>
+              <label
+                >Project direction<select name="category" required>
+                  <option value="">Choose a project type</option>
+                  <option>Engraving</option>
+                  <option>Woodworking / fabrication</option>
+                  <option>Automotive audio / electrical</option>
+                  <option>Smart-home integration</option>
+                  <option>Graphic / design</option>
+                  <option>Something else</option>
+                  <option>Not sure yet</option>
+                </select></label
+              ><label
+                >What are you trying to make or solve?<textarea
+                  name="details"
+                  rows="5"
+                  required
+                  placeholder="Example: I need a 12-inch wood sign using a logo I already have."
+                ></textarea>
+              </label>
+              <div class="form-row">
+                <label
+                  >Size / quantity<input
+                    name="scale"
+                    type="text"
+                    placeholder="Example: 12 × 8 in., two pieces"
+                /></label>
+                <label
+                  >Material thoughts<input
+                    name="material"
+                    type="text"
+                    placeholder="Or: open to suggestions"
+                /></label>
+              </div>
+              <div class="form-row">
+                <label
+                  >Timing<input
+                    name="timing"
+                    type="text"
+                    placeholder="A date, or flexible"
+                /></label>
+                <label
+                  >Budget notes<input
+                    name="budget"
+                    type="text"
+                    placeholder="Optional"
+                /></label>
+              </div>
+              <textarea
+                class="note-preview"
+                data-note-preview
+                hidden
+                readonly
+                aria-label="Project note preview"
+              ></textarea>
+              <div class="form-footer">
+                <p
+                  id="form-status"
+                  data-note-status
+                  data-state="idle"
+                  aria-live="polite"
+                >
+                  Nothing is sent or stored by this page.
+                </p>
+                <div class="form-actions">
+                  <button class="button button--primary" type="submit">
+                    Copy project note
+                  </button>
+                  <button class="button button--quiet" type="reset">
+                    Clear
+                  </button>
+                </div>
+              </div>
+            </fieldset>
           </form>
         </div>
       </section>
       <section class="shell next-door">
-        <p>Not sure which kind of work it falls under?</p>
+        <p>Not sure which details matter for your idea?</p>
         <a class="button button--primary" href="services.html"
-          >Explore the tool wall <span aria-hidden="true">↗</span></a
+          >See service examples <span aria-hidden="true">↗</span></a
         >
       </section>
     </main>
@@ -248,8 +259,8 @@
             ><strong>Woodland Grain</strong><span>Works</span></span
           ></a
         >
-        <p>Natural grain meets engineered precision.</p>
-        <a class="footer__top-link" href="index.html">Return to the hub ↑</a>
+        <p>Custom work for the stuff you can’t buy off the shelf.</p>
+        <a class="footer__top-link" href="index.html">Back to home ↑</a>
       </div>
       <div class="shell footer__bottom">
         <p>© <span data-current-year></span> Woodland Grain Industries LLC</p>

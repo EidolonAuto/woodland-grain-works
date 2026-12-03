@@ -38,8 +38,11 @@ async function copyNote(note) {
   text.style.opacity = "0";
   document.body.append(text);
   text.select();
-  document.execCommand("copy");
-  text.remove();
+  try {
+    if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+  } finally {
+    text.remove();
+  }
 }
 
 export function initProjectNote() {
@@ -85,4 +88,6 @@ export function initProjectNote() {
     preview.hidden = true;
     preview.value = "";
   });
+
+  form.querySelector("[data-note-fields]").disabled = false;
 }

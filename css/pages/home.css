@@ -477,10 +477,11 @@
 
 .portal-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.workshop-doors .portal {
+.portal {
   --portal-x: 50%;
   --portal-y: 50%;
   --portal-art-x: 0px;
@@ -492,9 +493,10 @@
   display: grid;
   min-height: 25rem;
   align-content: space-between;
-  overflow: hidden;
+  overflow: visible;
   padding: clamp(1.25rem, 4vw, 3rem);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-color: rgba(227, 191, 121, 0.23);
   background:
     radial-gradient(
       circle at var(--portal-x) var(--portal-y),
@@ -502,11 +504,15 @@
       transparent 34%
     ),
     #151116;
+  box-shadow:
+    0 1.6rem 3.5rem rgba(0, 0, 0, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025);
   color: var(--color-paper-50);
   isolation: isolate;
   text-decoration: none;
   transform: perspective(80rem) rotateX(var(--portal-rotate-x))
     rotateY(var(--portal-rotate-y));
+  transform-origin: 50% 80%;
   transition:
     border-color var(--duration-fast),
     transform 180ms linear;
@@ -633,7 +639,7 @@
   position: absolute;
   z-index: 0;
   top: 13%;
-  right: -3%;
+  right: clamp(1.5rem, 3vw, 2.5rem);
   display: grid;
   width: 57%;
   border-top: 1px solid rgba(227, 191, 121, 0.18);
@@ -660,24 +666,6 @@
   opacity: 0.82;
   transform: translate3d(var(--portal-art-x), var(--portal-art-y), 0)
     perspective(40rem) rotateY(-4deg) translateX(-0.6rem);
-}
-
-.workshop-doors .portal--work {
-  background: #111914;
-}
-
-.workshop-doors .portal--about {
-  background: #171318;
-}
-
-.workshop-doors .portal--contact {
-  background:
-    radial-gradient(
-      circle at var(--portal-x) var(--portal-y),
-      rgba(199, 149, 67, 0.18),
-      transparent 32%
-    ),
-    #100c12;
 }
 
 .bench-section {
@@ -899,11 +887,11 @@
 
 .signal-track {
   display: flex;
-  width: max-content;
-  min-width: 100%;
+  flex-wrap: wrap;
+  width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 1.1rem;
+  gap: 0.45rem 1.1rem;
   padding-inline: 1rem;
   font-size: 0.63rem;
   font-weight: 800;
@@ -911,11 +899,18 @@
   text-transform: uppercase;
 }
 
-.signal-track i {
-  width: 0.25rem;
+.signal-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.signal-track span::before {
+  flex: 0 0 0.25rem;
   height: 0.25rem;
   border-radius: 50%;
   background: currentColor;
+  content: "";
 }
 
 @media (min-width: 48rem) {
@@ -933,7 +928,7 @@
   }
 
   .portal-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .portal:nth-child(odd) {
@@ -941,7 +936,11 @@
   }
 
   .portal {
-    min-height: 32rem;
+    min-height: clamp(27rem, 42vw, 32rem);
+  }
+
+  .portal__copy h3 {
+    font-size: clamp(2.5rem, 7vw, 5.8rem);
   }
 
   .doors-heading {
@@ -959,7 +958,7 @@
 
   .process-rail {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .process-rail li {
@@ -968,7 +967,7 @@
     border-right: 1px solid rgba(255, 255, 255, 0.13);
   }
 
-  .process-rail li:last-child {
+  .process-rail li:nth-child(even) {
     border-right: 0;
   }
 }
@@ -983,7 +982,15 @@
   }
 
   .portal {
-    min-height: min(44rem, 76vh);
+    min-height: clamp(29rem, 76vh, 44rem);
+  }
+
+  .process-rail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .process-rail li:nth-child(2) {
+    border-right: 1px solid rgba(255, 255, 255, 0.13);
   }
 }
 
@@ -1034,11 +1041,6 @@
     width: 92%;
     height: 80%;
     opacity: 0.58;
-  }
-
-  .signal-track {
-    justify-content: flex-start;
-    overflow-x: auto;
   }
 }
 
@@ -1140,6 +1142,7 @@
 .scene-occluder--doors {
   position: relative;
   z-index: 1;
+  inset: auto;
   grid-column: 1 / -1;
   width: min(calc(100% - (var(--edge-gutter) * 2)), var(--content-wide));
   height: clamp(3rem, 5vw, 5rem);
@@ -1167,15 +1170,6 @@
 }
 
 /* Portal cards behave like four related objects on the same workbench. */
-.portal {
-  overflow: visible;
-  border-color: rgba(227, 191, 121, 0.23);
-  box-shadow:
-    0 1.6rem 3.5rem rgba(0, 0, 0, 0.24),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.025);
-  transform-origin: 50% 80%;
-}
-
 .portal::after {
   position: absolute;
   z-index: 4;
@@ -1219,6 +1213,8 @@
 
 .portal--work .portal__number,
 .portal--work .portal__action,
+.portal--work:hover .portal__action,
+.portal--work:focus-visible .portal__action,
 .portal--work .portal__copy p,
 .portal--work .portal__index span {
   color: var(--color-purple-700);
@@ -1243,6 +1239,11 @@
 .portal--contact {
   border-color: rgba(155, 66, 194, 0.4);
   background:
+    radial-gradient(
+      circle at var(--portal-x) var(--portal-y),
+      rgba(199, 149, 67, 0.18),
+      transparent 32%
+    ),
     linear-gradient(120deg, rgba(255, 255, 255, 0.09), transparent 25%),
     linear-gradient(145deg, rgba(79, 14, 112, 0.72), rgba(12, 10, 13, 0.92));
   box-shadow:
