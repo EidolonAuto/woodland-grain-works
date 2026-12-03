@@ -117,6 +117,15 @@ test("supplied brand art is integrated without the unrelated image", async () =>
   );
 });
 
+test("the layered hero has a frame and service illustrations can draw in", async () => {
+  const home = await read("css/pages/home.css");
+  const internal = await read("css/pages/internal.css");
+  const services = await read("services.html");
+  assert.match(home, /\.hero-visual\s*\{[^}]*aspect-ratio:\s*3\s*\/\s*2/);
+  assert.match(internal, /\[pathLength="1"\]\s*\{[^}]*stroke-dashoffset:\s*1/);
+  assert.ok((services.match(/pathLength="1"/g) ?? []).length >= 5);
+});
+
 test("brand and focus tokens remain centralized", async () => {
   const tokens = await read("css/tokens.css");
   const base = await read("css/base.css");

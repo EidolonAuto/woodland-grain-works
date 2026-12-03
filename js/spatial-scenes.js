@@ -118,6 +118,8 @@ export function initSpatialScenes() {
       const progress = progressFor(metric, viewportCenter, viewportHeight);
       const distance = Math.abs(progress);
       const activity = 1 - clamp(distance / 0.9, 0, 1);
+      const landscape = metric.element.hasAttribute("data-hero-visual");
+      const scrollTravel = landscape ? (compact ? 26 : 44) : compact ? 15 : 28;
 
       metric.layers.forEach((layer) => {
         const depth = Number(layer.dataset.depth) || 1;
@@ -132,7 +134,7 @@ export function initSpatialScenes() {
         );
         layer.style.setProperty(
           "--layer-scroll",
-          `${(-progress * depth * (compact ? 15 : 28)).toFixed(2)}px`,
+          `${(-progress * depth * scrollTravel).toFixed(2)}px`,
         );
       });
     });

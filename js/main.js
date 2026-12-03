@@ -12,7 +12,7 @@ import { initPageTransitions } from "./page-transitions.js?v=20260813-spatial3";
 import {
   initEngravingReveals,
   initSpatialScenes,
-} from "./spatial-scenes.js?v=20260813-spatial3";
+} from "./spatial-scenes.js?v=20261203-motion1";
 
 renderProjects();
 initPageTransitions();

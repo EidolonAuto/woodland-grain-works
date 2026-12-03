@@ -170,6 +170,7 @@
 
   position: relative;
   width: min(100%, 34rem);
+  aspect-ratio: 3 / 2;
   justify-self: center;
   margin-top: -1rem;
   opacity: 0.9;
@@ -526,11 +527,13 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(
-    145deg,
-    transparent 30%,
-    rgba(199, 149, 67, 0.08)
-  );
+  background:
+    radial-gradient(
+      circle at var(--portal-x) var(--portal-y),
+      var(--portal-highlight, rgba(155, 66, 194, 0.28)),
+      transparent 62%
+    ),
+    linear-gradient(145deg, transparent 30%, rgba(199, 149, 67, 0.08));
   content: "";
   opacity: 0;
   transition: opacity var(--duration-base);
@@ -1192,6 +1195,8 @@
 }
 
 .portal--work {
+  --portal-highlight: rgba(79, 14, 112, 0.14);
+
   border-color: rgba(42, 36, 43, 0.2);
   background:
     linear-gradient(
@@ -1392,25 +1397,8 @@
   animation-play-state: paused;
 }
 
-[data-scene-state="active"] .process-rail li {
-  transform: translateY(0);
-}
-
-.process-section .process-rail li {
-  transform: translateY(0.8rem);
-  transition: transform var(--motion-detail-duration) var(--ease-out);
-}
-
-.process-rail li:nth-child(2) {
-  transition-delay: 70ms;
-}
-
-.process-rail li:nth-child(3) {
-  transition-delay: 140ms;
-}
-
-.process-rail li:nth-child(4) {
-  transition-delay: 210ms;
+.js .process-rail li.reveal {
+  --reveal-y: 1.25rem;
 }
 
 @media (min-width: 48rem) and (min-height: 42rem) {

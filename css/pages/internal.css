@@ -457,6 +457,13 @@
   stroke: var(--color-purple-glow);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .js .capability__visual [pathLength="1"] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+}
+
 .capability:nth-child(even) {
   background: var(--color-paper-100);
 }
