@@ -17,10 +17,11 @@ Use repository root as the publish directory and no build command. Add host redi
 
 ## Pre-launch checklist
 
-- Replace `https://example.com/` canonical placeholder.
-- Use an absolute production URL for the social preview.
-- Connect and test the inquiry backend or keep the form visibly disabled.
+- Keep canonical URLs and the absolute social preview URL pointed at the
+  current GitHub Pages site until the custom domain actually serves it.
+- The project-note builder copies or downloads a local text file; it does not
+  send an inquiry. Confirm the public contact method before adding one. If a
+  submission service is added later, test it before publishing.
 - Verify all business facts and policies.
 - Run quality checks and rendered tests on the deployed origin.
 - Configure HTTPS, a restrictive Content Security Policy, referrer policy, and other security headers at the host.
-

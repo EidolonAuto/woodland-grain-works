@@ -98,6 +98,9 @@
   position: absolute;
   inset: var(--header-height) 0 auto;
   display: grid;
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0 var(--edge-gutter) 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(17, 14, 18, 0.98);
@@ -277,6 +280,8 @@
     display: flex;
     align-items: center;
     gap: 2.1rem;
+    max-height: none;
+    overflow: visible;
     padding: 0;
     border: 0;
     background: transparent;
@@ -309,5 +314,40 @@
     gap: 1rem;
     padding: 0.65rem 1rem;
     border: 1px solid rgba(227, 191, 121, 0.4);
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .no-js .site-header {
+    position: relative;
+    height: auto;
+    padding-block: 1rem;
+    background: var(--color-ink-950);
+  }
+
+  .no-js .header-layout {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .no-js .menu-toggle {
+    display: none;
+  }
+
+  .no-js .primary-nav {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background: transparent;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+  }
+
+  .no-js .primary-nav a {
+    min-height: 2.75rem;
   }
 }

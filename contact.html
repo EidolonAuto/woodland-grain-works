@@ -37,13 +37,13 @@
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css?v=20260818-width1" />
-    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/components.css?v=20261203-polish1" />
     <link rel="stylesheet" href="css/animations.css?v=20260813-spatial3" />
-    <link rel="stylesheet" href="css/pages/internal.css?v=20261203-copy1" />
+    <link rel="stylesheet" href="css/pages/internal.css?v=20261203-polish1" />
     <script>
       document.documentElement.classList.replace("no-js", "js");
     </script>
-    <script type="module" src="js/main.js?v=20261203-motion1"></script>
+    <script type="module" src="js/main.js?v=20261203-polish1"></script>
     <title>Start a Project | Woodland Grain Works</title>
   </head>
   <body class="interior-page">
@@ -84,7 +84,7 @@
         </nav>
       </div>
     </header>
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <section class="interior-hero" aria-labelledby="page-title">
         <div class="shell interior-hero__layout">
           <div>
@@ -119,9 +119,9 @@
             <p class="eyebrow"><span></span>Project note builder</p>
             <h2>What to include</h2>
             <p>
-              Use this to put the details in one place. It makes a note you can
-              copy; this site doesn’t take submissions yet. Keep any photos or
-              drawings handy so they can go with the note later.
+              Use this to put the details in one place, then copy the note or
+              download it as a text file. The website doesn’t take submissions
+              yet. Keep any photos or drawings handy to send separately.
             </p>
             <ol class="contact-routes">
               <li>
@@ -146,6 +146,15 @@
                 </p>
               </li>
             </ol>
+            <details class="project-example">
+              <summary>See a sample request</summary>
+              <p>
+                “I need two 12 × 8-inch wood signs for an indoor booth. I have
+                the logo as a PNG and want the lettering readable from across
+                the table. I’m open on the wood, but I need them by my event
+                date.”
+              </p>
+            </details>
             <noscript>
               <p>Copy these prompts by hand if JavaScript is turned off.</p>
             </noscript>
@@ -233,6 +242,13 @@
                 <div class="form-actions">
                   <button class="button button--primary" type="submit">
                     Copy project note
+                  </button>
+                  <button
+                    class="button button--quiet"
+                    type="submit"
+                    data-note-action="download"
+                  >
+                    Download text
                   </button>
                   <button class="button button--quiet" type="reset">
                     Clear

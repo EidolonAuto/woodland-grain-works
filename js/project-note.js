@@ -45,13 +45,35 @@ async function copyNote(note) {
   }
 }
 
+function downloadNote(note) {
+  const url = URL.createObjectURL(
+    new Blob([note], { type: "text/plain;charset=utf-8" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "woodland-grain-project-note.txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
 export function initProjectNote() {
   const form = document.querySelector("[data-project-note]");
   if (!form) return;
 
   const status = form.querySelector("[data-note-status]");
+  const preview = form.querySelector("[data-note-preview]");
+  const resetFeedback = () => {
+    status.textContent = "Nothing is sent or stored by this page.";
+    status.dataset.state = "idle";
+    preview.hidden = true;
+    preview.value = "";
+  };
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    resetFeedback();
     const note = buildNote(form);
 
     if (!note) {
@@ -64,16 +86,22 @@ export function initProjectNote() {
       return;
     }
 
+    const wantsFile = event.submitter?.dataset.noteAction === "download";
     try {
+      if (wantsFile) {
+        downloadNote(note);
+        status.textContent = "Text file ready. Check your browser’s downloads.";
+        status.dataset.state = "success";
+        return;
+      }
       await copyNote(note);
       status.textContent =
         "Copied. Paste this note wherever you want to keep or send it.";
       status.dataset.state = "success";
     } catch {
       status.textContent =
-        "Clipboard access was blocked. Select the preview below and copy it manually.";
+        "Automatic copy or download was blocked. Copy the note from the preview.";
       status.dataset.state = "error";
-      const preview = form.querySelector("[data-note-preview]");
       preview.value = note;
       preview.hidden = false;
       preview.focus();
@@ -81,12 +109,10 @@ export function initProjectNote() {
     }
   });
 
-  form.addEventListener("reset", () => {
-    status.textContent = "Nothing is sent or stored by this page.";
-    status.dataset.state = "idle";
-    const preview = form.querySelector("[data-note-preview]");
-    preview.hidden = true;
-    preview.value = "";
+  form.addEventListener("reset", resetFeedback);
+  form.addEventListener("input", (event) => {
+    if (event.target !== preview && status.dataset.state !== "idle")
+      resetFeedback();
   });
 
   form.querySelector("[data-note-fields]").disabled = false;

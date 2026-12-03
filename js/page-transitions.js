@@ -23,6 +23,7 @@ function transitionTarget(link, event) {
     event.ctrlKey ||
     event.shiftKey ||
     event.altKey ||
+    link.classList.contains("skip-link") ||
     link.target ||
     link.hasAttribute("download")
   ) {
@@ -49,7 +50,9 @@ function closestWorkshopScene() {
   return [...document.querySelectorAll("[data-workshop-scene]")].reduce(
     (closest, scene) => {
       const bounds = scene.getBoundingClientRect();
-      const distance = Math.abs(bounds.top + bounds.height / 2 - viewportCenter);
+      const distance = Math.abs(
+        bounds.top + bounds.height / 2 - viewportCenter,
+      );
       return !closest || distance < closest.distance
         ? { element: scene, distance }
         : closest;
@@ -158,10 +161,8 @@ function transitionWithinPage(link, destination, target) {
 }
 
 export function initPageTransitions() {
-  if (environment.reducedMotion) return;
-
   const arrival = getArrival();
-  if (arrival) {
+  if (arrival && !environment.reducedMotion) {
     document.documentElement.style.setProperty(
       "--transition-x",
       `${arrival.x}%`,
@@ -186,12 +187,20 @@ export function initPageTransitions() {
   }
 
   document.addEventListener("click", (event) => {
+    if (environment.reducedMotion) return;
     const link = event.target.closest?.("a[href]");
     if (!link) return;
     const transition = transitionTarget(link, event);
     if (!transition) return;
 
     event.preventDefault();
+    const root = document.documentElement;
+    if (
+      root.classList.contains("is-departing") ||
+      root.classList.contains("is-scene-traveling")
+    ) {
+      return;
+    }
     if (transition.sameDocument) {
       transitionWithinPage(link, transition.destination, transition.target);
       return;
@@ -231,5 +240,11 @@ export function initPageTransitions() {
     document
       .querySelectorAll("[data-transition-active]")
       .forEach((link) => delete link.dataset.transitionActive);
+    document.querySelectorAll("[data-camera]").forEach((scene) => {
+      clearLayers(
+        scene,
+        scene.querySelectorAll("[data-scene-layer], [data-depth]"),
+      );
+    });
   });
 }

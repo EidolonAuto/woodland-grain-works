@@ -152,8 +152,26 @@ test("project note builder is useful without implying network submission", async
   assert.match(html, /data-project-note/);
   assert.match(html, /Nothing is sent or stored by this page/);
   assert.match(html, /data-note-fields\s+disabled/);
-  assert.doesNotMatch(html, /action=/);
+  assert.match(html, /data-note-action="download"/);
+  assert.doesNotMatch(html, /\s(?:form)?action\s*=/);
   assert.match(script, /\[data-note-fields\].{0,10}disabled = false/);
   assert.match(script, /navigator\.clipboard/);
+  assert.match(script, /URL\.createObjectURL\(\s*new Blob/);
   assert.doesNotMatch(script, /fetch\(|XMLHttpRequest/);
+});
+
+test("readers can skip to the main content and navigate without scripts", async () => {
+  for (const page of pages) {
+    const html = await read(page);
+    assert.match(html, /class="skip-link"\s+href="#main-content"/);
+    assert.match(html, /<main id="main-content" tabindex="-1">/);
+  }
+  assert.match(
+    await read("css/components.css"),
+    /\.no-js \.primary-nav\s*\{[^}]*visibility:\s*visible/,
+  );
+  assert.match(
+    await read("js/page-transitions.js"),
+    /link\.classList\.contains\("skip-link"\)/,
+  );
 });

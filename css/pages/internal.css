@@ -701,6 +701,24 @@
   color: #c8bec7;
 }
 
+.project-example {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid rgba(227, 191, 121, 0.25);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--color-paper-100);
+}
+
+.project-example summary {
+  color: var(--color-gold-300);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.project-example p {
+  margin-top: var(--space-3);
+}
+
 .inquiry-form {
   padding: clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid rgba(255, 255, 255, 0.14);

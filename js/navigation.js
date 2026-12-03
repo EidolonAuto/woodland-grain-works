@@ -32,6 +32,13 @@ export function initNavigation() {
     }
   });
 
+  document.addEventListener("focusin", (event) => {
+    if (!header.contains(event.target)) close();
+  });
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target)) close();
+  });
+
   const updateHeader = () =>
     header.classList.toggle("is-scrolled", window.scrollY > 24);
   updateHeader();
